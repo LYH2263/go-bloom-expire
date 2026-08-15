@@ -21,7 +21,10 @@ func (f *Filter) idx(s string) uint {
 func (f *Filter) Put(s string) { f.cnt[f.idx(s)]++ }
 
 func (f *Filter) Delete(s string) {
-	// BUG: no decrement
+	i := f.idx(s)
+	if f.cnt[i] > 0 {
+		f.cnt[i]--
+	}
 }
 
 func (f *Filter) Contains(s string) bool { return f.cnt[f.idx(s)] > 0 }
